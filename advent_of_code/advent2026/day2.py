@@ -3,13 +3,13 @@
 with open("day2_input.txt", encoding="utf-8") as f:
     puzzle_input = f.read()
 
-day1_test_input_1 = "roygbv"  # 11
-day1_test_input_2 = "vbgyor"  # 30
-day1_test_input_3 = "vvvvvv"  # 35
-day2_test_input_1 = "rybryb"  # 32 (rrbbyy)
-day2_test_input_2 = "vrvbvg"  # 33 (rvvvbg)
-day2_test_input_3 = "groovyyoyo"  # 55
-day2_test_input_4 = "roygbvroygbvroygbv"  # 103
+day2a_test_input1 = "roygbv"  # 11
+day2a_test_input2 = "vbgyor"  # 30
+day2a_test_input3 = "vvvvvv"  # 35
+day2b_test_input1 = "rybryb"  # 32 (rrbbyy)
+day2b_test_input2 = "vrvbvg"  # 33 (rvvvbg)
+day2b_test_input3 = "groovyyoyo"  # 55
+day2b_test_input4 = "roygbvroygbvroygbv"  # 103
 
 INPUT = puzzle_input
 WAYPOINTS = "roygbv"

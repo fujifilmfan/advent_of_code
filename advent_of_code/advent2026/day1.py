@@ -3,6 +3,10 @@
 from collections import defaultdict
 
 puzzle_input = []
+with open("day1_input.txt", encoding="utf-8") as f:
+    for line in f:
+        puzzle_input.append(int(line))
+
 test_input = [
     57,
     57,
@@ -27,10 +31,6 @@ test_input = [
     76,
 ]
 INPUT = puzzle_input
-
-with open("day1_input.txt", encoding="utf-8") as f:
-    for line in f:
-        puzzle_input.append(int(line))
 
 id_counts = defaultdict(int)
 

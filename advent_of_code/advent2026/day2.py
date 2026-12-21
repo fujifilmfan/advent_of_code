@@ -1,67 +1,50 @@
 """ Day 2: Fulminating Farmland """
 
-from collections import defaultdict
+with open("day2_input.txt", encoding="utf-8") as f:
+    puzzle_input = f.read()
 
-puzzle_input = []
-test_input = [
-    57,
-    57,
-    55,
-    57,
-    76,
-    78,
-    57,
-    45,
-    43,
-    78,
-    43,
-    76,
-    43,
-    78,
-    57,
-    45,
-    57,
-    76,
-    43,
-    43,
-    76,
-]
+day1_test_input_1 = "roygbv"  # 11
+day1_test_input_2 = "vbgyor"  # 30
+day1_test_input_3 = "vvvvvv"  # 35
+day2_test_input_1 = "rybryb"  # 32 (rrbbyy)
+day2_test_input_2 = "vrvbvg"  # 33 (rvvvbg)
+day2_test_input_3 = "groovyyoyo"  # 55
+day2_test_input_4 = "roygbvroygbvroygbv"  # 103
+
 INPUT = puzzle_input
-
-with open("day1_input.txt", encoding="utf-8") as f:
-    for line in f:
-        puzzle_input.append(int(line))
-
-id_counts = defaultdict(int)
-
-for _id in INPUT:
-    if _id not in id_counts:
-        id_counts[_id] += 1
-    else:
-        id_counts[_id] += 1
-
-# print(id_counts)
+WAYPOINTS = "roygbv"
+PATH = WAYPOINTS*1000
 
 # Part 1
 
-sorted_id_counts_desc = dict(sorted(id_counts.items(), key=lambda item: item[1], reverse=True))
-# faster version:
-# from operator import itemgetter
-# sorted_id_counts = dict(sorted(id_counts.items(), key=itemgetter(1)))
-# print(sorted_id_counts_desc)
 
-first, second, third, *rest = sorted_id_counts_desc
-product = first * second * third
-print(product)  # 208811148
+def determine_distance_traveled(program: str, path: str) -> int:
+    total_distance = 0
+    for char in program:
+        current_position = path.find(char)
+        if current_position == 0:
+            current_position = path.find(char, current_position + 1)
+        # print(f"Current pos: {current_position}")
+        total_distance += current_position
+        # print(f"Total distance: {total_distance}")
+        path = path[current_position:]
+        # print(f"Path: {path}")
+
+    return total_distance
+
+
+print(determine_distance_traveled(INPUT, PATH))  # 3362
 
 # Part 2
 
-sorted_id_counts_asc = dict(sorted(id_counts.items(), key=lambda item: item[1]))
-# faster version:
-# from operator import itemgetter
-# sorted_id_counts = dict(sorted(id_counts.items(), key=itemgetter(1)))
-# print(sorted_id_counts_asc)
+count_r = INPUT.count("r")
+count_o = INPUT.count("o")
+count_y = INPUT.count("y")
+count_g = INPUT.count("g")
+count_b = INPUT.count("b")
+count_v = INPUT.count("v")
 
-first, second, third, *rest = sorted_id_counts_asc
-product = first * second * third
-print(product)  # 36672000
+new_program = f"{"r" * count_r}{"v" * count_v}{"b" * count_b}{"g" * count_g}{"y" * count_y}{"o" * count_o}"
+
+print(new_program)
+print(determine_distance_traveled(new_program, PATH))  # 5509

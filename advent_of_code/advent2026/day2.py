@@ -1,4 +1,4 @@
-""" Day 2: Fulminating Farmland """
+"""Day 2: Fulminating Farmland"""
 
 with open("day2_input.txt", encoding="utf-8") as f:
     puzzle_input = f.read()
@@ -13,7 +13,7 @@ day2b_test_input4 = "roygbvroygbvroygbv"  # 103
 
 INPUT = puzzle_input
 WAYPOINTS = "roygbv"
-PATH = WAYPOINTS*1000
+PATH = WAYPOINTS * 1000
 
 # Part 1
 
@@ -44,7 +44,7 @@ count_g = INPUT.count("g")
 count_b = INPUT.count("b")
 count_v = INPUT.count("v")
 
-new_program = f"{"r" * count_r}{"v" * count_v}{"b" * count_b}{"g" * count_g}{"y" * count_y}{"o" * count_o}"
+new_program = f"{'r' * count_r}{'v' * count_v}{'b' * count_b}{'g' * count_g}{'y' * count_y}{'o' * count_o}"
 
 print(new_program)
 print(determine_distance_traveled(new_program, PATH))  # 5509

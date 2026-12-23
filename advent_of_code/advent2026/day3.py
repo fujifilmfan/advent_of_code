@@ -1,11 +1,9 @@
-""" Day 3: Foggy Forest """
+"""Day 3: Foggy Forest"""
 
 from itertools import combinations
 
-puzzle_input = []
 with open("day3_input.txt", encoding="utf-8") as f:
-    for line in f:
-        puzzle_input.append(line)
+    puzzle_input = f.read().splitlines()
 
 day3a_test_input1 = ["#...#", ".....", ".....", ".....", "#...#"]  # 1
 day3a_test_input2 = [".#..#", ".....", ".....", ".#..#", "....."]  # 1
@@ -13,22 +11,63 @@ day3a_test_input3 = [".....", ".....", ".##..", ".##..", "....."]  # 1
 day3a_test_input4 = ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"]  # 1
 day3a_test_input5 = ["#..#", ".##.", ".##.", "#..#"]  # 2
 day3a_test_input6 = ["#...#", ".....", "..#.#", ".....", "#.#.#"]  # 2
-day3a_test_input7 = ["#...#..", ".......", "..#...#", ".......", "#...#..", ".......", "..#...#"]  # 2
+day3a_test_input7 = [
+    "#...#..",
+    ".......",
+    "..#...#",
+    ".......",
+    "#...#..",
+    ".......",
+    "..#...#",
+]  # 2
 day3a_test_input8 = [".##..", ".##.#", ".....", "#.##.", "..##."]  # 2
 day3a_test_input9 = ["#.#.#", ".....", "#.#.#", ".....", "#.#.#"]  # 5
 day3a_test_input10 = ["#####", "#####", "#####", "#####", "#####"]  # 30
 day3b_test_input1 = [".#...", "....#", ".....", "#....", "...#."]  # 1
 day3b_test_input2 = ["..#..", ".....", "#...#", ".....", "..#.."]  # 1
-day3b_test_input3 = ["....#..", ".......", "#......", ".......", "......#", ".......", "..#...."]  # 1
-day3b_test_input4 = ["#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#"]  # 6
-day3b_test_input5 = ["..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.."]  # 6
+day3b_test_input3 = [
+    "....#..",
+    ".......",
+    "#......",
+    ".......",
+    "......#",
+    ".......",
+    "..#....",
+]  # 1
+day3b_test_input4 = [
+    "#..#..#",
+    ".......",
+    ".......",
+    "#..#..#",
+    ".......",
+    ".......",
+    "#..#..#",
+]  # 6
+day3b_test_input5 = [
+    "..#....",
+    "....#..",
+    ".#....#",
+    "...#...",
+    "#....#.",
+    "..#....",
+    "....#..",
+]  # 6
 day3b_test_input6 = ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"]  # 5
-day3b_test_input7 = ["#######", "#######", "#######", "#######", "#######", "#######", "#######"]  # 196
+day3b_test_input7 = [
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+]  # 196
 
 INPUT = puzzle_input
 
 
 # Part 1
+
 
 def check_position(puzzle: list, row: int, column: int) -> bool:
     try:
@@ -46,9 +85,9 @@ for i, row in enumerate(INPUT):
     for first, second in combinations(possible_corners, 2):
         spacing = second - first
         # print(spacing)
-        bottom_left = check_position(INPUT, i+spacing, first)
+        bottom_left = check_position(INPUT, i + spacing, first)
         # print(bottom_left)
-        bottom_right = check_position(INPUT, i+spacing, second)
+        bottom_right = check_position(INPUT, i + spacing, second)
         # print(bottom_right)
         if bottom_left and bottom_right:
             square_count += 1
@@ -79,9 +118,8 @@ for first, second in combinations(all_possible_corners, 2):
     if dr is not None and dc is not None:
         third = r1 + dr + dc, c1 + dc - dr
         fourth = r1 + dc, c1 - dr
-        if third in all_possible_corners:
-            if fourth in all_possible_corners:
-                square_count += 1
-                # print(first, second, third, fourth)
+        if third in all_possible_corners and fourth in all_possible_corners:
+            square_count += 1
+            # print(first, second, third, fourth)
 
 print(square_count)  # 1588

@@ -1,4 +1,4 @@
-""" Day 1: Dusty Shed """
+"""Day 1: Dusty Shed"""
 
 from collections import defaultdict
 
@@ -44,7 +44,9 @@ for _id in INPUT:
 
 # Part 1
 
-sorted_id_counts_desc = dict(sorted(id_counts.items(), key=lambda item: item[1], reverse=True))
+sorted_id_counts_desc = dict(
+    sorted(id_counts.items(), key=lambda item: item[1], reverse=True)
+)
 # faster version:
 # from operator import itemgetter
 # sorted_id_counts = dict(sorted(id_counts.items(), key=itemgetter(1)))

@@ -1,4 +1,4 @@
-"""Day 4: Perilous Pier
+"""Day 5: Rhythmic Factory
 
 I asked about dynamic state-space searches versus depth-first searches.
 
